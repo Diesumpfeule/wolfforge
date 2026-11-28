@@ -308,7 +308,7 @@ class WolfforgeApp(App):
 
     def page_layout(self) -> VerticalScroll:
         cfg = self.cfg
-        lay_items = [ListItem(Label(f"[b]{k:<9}[/b] [dim]{escape(v)}[/]"), name=k) for k, v in generate.LAYOUTS.items()]
+        lay_items = [ListItem(Label(f"[b]{k:<10}[/b] [dim]{escape(v)}[/]"), name=k) for k, v in generate.LAYOUTS.items()]
         lays = list(generate.LAYOUTS)
         cur = cfg["general"]["layout"]
         add_opts = [(lbl, k) for k, (_w, lbl) in config.TOOLBAR_BUTTONS.items()]

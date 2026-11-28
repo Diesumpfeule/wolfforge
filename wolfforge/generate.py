@@ -28,10 +28,12 @@ LAYOUTS = {
     "luna": "Luna XP – blue title gradient, rounded tabs, green Go button, beige toolbar",
     "dread": "Dread – survival horror: worn inventory-slot tabs, rust rules, blood-red focus glow",
     "modern": "Modern 11 – soft rounded pills, roomy, accent bar under the active tab, Mica-like",
+    "metalheart": "Metalheart – industrial chrome: gunmetal toolbars on a glowing rule, numbered tabs, active one a chrome plate",
 }
 TAGS = {"classic": "░▒▓ librewolf", "compact": "▓▒░", "minimal": "░▒▓ librewolf",
         "win98": "■ LibreWolf 98", "wired": "[ wired :: online ]", "cathedral": "❦ ✠ ❦",
-        "glass": "◇ librewolf", "luna": "LibreWolf XP", "dread": "☠ save room", "modern": "librewolf"}
+        "glass": "◇ librewolf", "luna": "LibreWolf XP", "dread": "☠ save room", "modern": "librewolf",
+        "metalheart": "◇ librewolf :: chrome ◇"}
 
 _env = jinja2.Environment(loader=jinja2.FileSystemLoader(Path(__file__).parent / "templates"),
                           trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True,

@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "layout":
         if not a.name:
             for k, v in generate.LAYOUTS.items():
-                print(f"{'*' if cfg['general']['layout'] == k else ' '} {k:<9} {v}")
+                print(f"{'*' if cfg['general']['layout'] == k else ' '} {k:<10} {v}")
             return 0
         cfg["general"]["layout"] = a.name
         config.save(cfg)

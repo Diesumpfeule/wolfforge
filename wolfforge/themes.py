@@ -28,7 +28,7 @@ SYSTEM_ID = "system"
 LAYOUT_FROM_SWAY = {"win98": "win98", "win7": "glass", "wired": "wired", "minimal": "minimal",
                     "sidebar": "compact", "modern": "classic", "solid": "classic",
                     "cathedral": "cathedral", "glass": "glass", "winxp": "luna", "dread": "dread",
-                    "win11": "modern", "touch": "modern"}
+                    "win11": "modern", "touch": "modern", "metalheart": "metalheart"}
 
 
 @dataclass

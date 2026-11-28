@@ -110,6 +110,27 @@
    ")?--1tt|//|(|//{_-_i",
    "    +[]???--?]-!"
   ],
+  "metalheart": [
+   "    (|      1[         /~        ]1I",
+   "     /)     {(        +|I       }{!",
+   "      j(    +|!       )/       /{",
+   "     zLmOZ0Ucu1i    fLLOCUzcn/1}",
+   "  |wbpmkbdwQJzf{+ )LpddpqOLJYJz{+",
+   " XddX{]mpwZQYx|1[iYdddpwOLJUUX)!ll",
+   "nmkbmQmwmZQXnjjnf;upqwmO0CYXvr{??+l",
+   "XdqxOZO0QQJXvnzQC[zOL00QLUYznt)jCr!;",
+   "un]{JQLCCJUUULZzQZZZXnvCCUUzr(]?~llI",
+   "jJ0OLJUYYUUXUQj#WWWWMY-jXXvr([_++ll;",
+   "1cOu)uvvczYYYcrbWWWW*c!tvnt1-i~zz~I",
+   " ?+li)(|tfxucvjjvvLC/+(r/{]+!ll!lI",
+   "  ![fvf)/){[]--_!;+~~~+--[]](1i;;",
+   "    }t{!{fxuvXYYt;fJvxf)[_i+)[lI",
+   "      I!]xYx|//f{;(r[?~+/}lllI",
+   "        ~1/i!?}1?;)1lll?/-II",
+   "          ;Il~-]+;{?llllI;",
+   "             Il!l;}ilII",
+   "                I;lI"
+  ],
   "moon": [
    "             f(",
    "       ja***kv?-?-~!!l",
@@ -1835,6 +1856,78 @@
    "dark": false,
    "id": "luna",
    "label": "Luna (XP blue)"
+  },
+  {
+   "colors": {
+    "accent": "#d0102e",
+    "accent2": "#5e0814",
+    "base": "#0c0c11",
+    "blue": "#5a86c8",
+    "crust": "#040406",
+    "cyan": "#6aa8b8",
+    "green": "#7fa890",
+    "magenta": "#a8406e",
+    "mantle": "#08080c",
+    "orange": "#d0662a",
+    "overlay": "#4c4c57",
+    "red": "#ff2a44",
+    "subtext": "#9494a0",
+    "surface": "#17171d",
+    "surface2": "#26262e",
+    "text": "#d4d4dc",
+    "yellow": "#ccaa00"
+   },
+   "dark": true,
+   "id": "metalheart-blood",
+   "label": "Metalheart Blood (chrome, blood red)"
+  },
+  {
+   "colors": {
+    "accent": "#3fbf5f",
+    "accent2": "#1f7f3a",
+    "base": "#0b0d0c",
+    "blue": "#4f9f7a",
+    "crust": "#030504",
+    "cyan": "#5fbfaa",
+    "green": "#5fd77a",
+    "magenta": "#8f5a8f",
+    "mantle": "#070908",
+    "orange": "#bf8a3f",
+    "overlay": "#4a554e",
+    "red": "#b8343c",
+    "subtext": "#91a196",
+    "surface": "#151917",
+    "surface2": "#232a26",
+    "text": "#d0dad2",
+    "yellow": "#a9bf4f"
+   },
+   "dark": true,
+   "id": "metalheart-green",
+   "label": "Metalheart Green (chrome, Type O green)"
+  },
+  {
+   "colors": {
+    "accent": "#f0f0f6",
+    "accent2": "#6a6a74",
+    "base": "#0b0b0e",
+    "blue": "#8c8c98",
+    "crust": "#030304",
+    "cyan": "#a0a0aa",
+    "green": "#b4b4bc",
+    "magenta": "#c0c0c8",
+    "mantle": "#070709",
+    "orange": "#a8a8b0",
+    "overlay": "#505058",
+    "red": "#a8323a",
+    "subtext": "#9a9aa4",
+    "surface": "#16161a",
+    "surface2": "#26262c",
+    "text": "#dcdce2",
+    "yellow": "#d0d0d6"
+   },
+   "dark": true,
+   "id": "metalheart-mono",
+   "label": "Metalheart Mono (chrome, black & white)"
   },
   {
    "colors": {

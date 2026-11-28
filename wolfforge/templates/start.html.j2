@@ -128,6 +128,36 @@ main { background: {{ rgba(c.mantle, 0.85) }}; border-radius: 16px; padding: 26p
 input[type=search] { border-radius: 999px; padding-inline: 18px; border-color: transparent; background: var(--surface); }
 input[type=search]:focus { border-color: var(--accent); }
 button { border-radius: 999px; padding-inline: 18px; }
+{% elif layout == "metalheart" %}
+{% set chi = mix(c.text, "#ffffff", 0.6) %}{% set bead = mix(c.text, c.base, 0.5) %}{% set clo = mix(c.text, c.crust, 0.72) %}
+{% set rr = [radius, 3] | min %}
+{% set plate = "linear-gradient(to bottom, " ~ chi ~ " 0%, #ffffff 12%, " ~ c.text ~ " 34%, " ~ bead ~ " 49%, " ~ mix(c.text, c.crust, 0.55) ~ " 52%, " ~ c.text ~ " 72%, " ~ chi ~ " 90%, " ~ clo ~ " 100%)" %}
+{% set lit = "linear-gradient(to bottom, " ~ mix(c.accent, "#ffffff", 0.4) ~ ", " ~ c.accent ~ " 46%, " ~ mix(c.accent, c.crust, 0.35) ~ " 54%, " ~ mix(c.accent, c.crust, 0.15) ~ ")" %}
+body { min-height: 100vh; background: radial-gradient(ellipse at 50% 28%, {{ rgba(c.accent, 0.13) }}, transparent 60%),
+  repeating-linear-gradient(to bottom, {{ rgba(c.text, 0.025) }} 0 1px, transparent 1px 4px),
+  linear-gradient(to bottom, {{ c.surface }}, {{ c.crust }} 70%) fixed; }
+main { background: linear-gradient(to bottom, {{ rgba(c.surface, 0.92) }}, {{ rgba(c.mantle, 0.94) }} 60%, {{ rgba(c.crust, 0.96) }});
+  border: 1px solid {{ c.crust }}; border-top-color: {{ rgba(chi, 0.30) }}; border-bottom: 2px solid {{ c.accent }};
+  border-radius: {{ rr }}px; padding: 0 30px 20px; align-self: flex-start; box-shadow: 0 4px 26px {{ rgba(c.accent, 0.35) }}, inset 0 1px {{ rgba("#ffffff", 0.06) }}; }
+main::before { content: "◇  {{ title | replace('"', '') | replace("\\", "") }}  ::  chrome // online  ◇"; display: block; margin: 0 -30px 24px;
+  padding: 5px 14px; background: {{ plate }}; color: {{ c.crust }}; font-weight: bold; letter-spacing: 2px;
+  text-shadow: 0 1px {{ rgba("#ffffff", 0.55) }}; border-bottom: 1px solid {{ c.crust }}; border-radius: {{ rr }}px {{ rr }}px 0 0; }
+.clock { color: var(--text); letter-spacing: 4px; text-shadow: 0 0 10px {{ rgba(c.accent, 0.55) }}; }
+.clock::before { content: "◇ "; color: var(--accent); font-size: 22px; vertical-align: middle; }
+.date { letter-spacing: 1px; }
+.group { border-radius: {{ rr }}px; background: linear-gradient(to bottom, {{ c.surface2 }}, {{ c.base }});
+  border: 1px solid {{ c.crust }}; border-top-color: {{ rgba(chi, 0.25) }}; border-left: 2px solid {{ rgba(c.accent, 0.85) }};
+  box-shadow: inset 0 1px {{ rgba("#ffffff", 0.05) }}, inset 0 -10px 10px -9px {{ rgba(c.accent, 0.40) }}; }
+.group h2 { display: inline-block; padding: 1px 8px; background: {{ plate }}; color: {{ c.crust }};
+  border: 1px solid {{ c.crust }}; border-radius: {{ rr }}px; text-shadow: 0 1px {{ rgba("#ffffff", 0.55) }}; }
+.group a:hover, .group a:focus { background: {{ lit }}; color: var(--on-accent); box-shadow: 0 0 8px {{ rgba(c.accent, 0.6) }}; }
+input[type=search] { border-radius: {{ rr }}px; background: var(--crust); border-color: {{ c.surface2 }};
+  border-left: 2px solid var(--accent); box-shadow: inset 0 0 8px {{ rgba("#000000", 0.7) }}; }
+input[type=search]:focus { border-color: var(--accent); box-shadow: 0 0 9px {{ rgba(c.accent, 0.6) }}, inset 0 0 8px {{ rgba("#000000", 0.7) }}; }
+button { border-radius: {{ rr }}px; background: {{ plate }}; color: {{ c.crust }}; border: 1px solid {{ c.crust }};
+  border-top-color: #ffffff; text-shadow: 0 1px {{ rgba("#ffffff", 0.55) }}; text-transform: uppercase; letter-spacing: 1px; }
+button:hover { background: {{ lit }}; color: var(--on-accent); text-shadow: none; box-shadow: 0 0 10px {{ rgba(c.accent, 0.7) }}; }
+footer { letter-spacing: 1px; }
 {% endif %}
 </style>
 </head>

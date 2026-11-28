@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>LibreWolf overhaul</b> · themes · 5 layouts · your toolbar · ASCII start page · privacy levels ·
+  <b>LibreWolf overhaul</b> · 26 themes · 11 layouts · your toolbar · ASCII start page · privacy levels ·
   bookmarks · Firefox import – all in <b>one file</b>
 </p>
 
@@ -11,7 +11,7 @@
 
 wolfforge rebuilds LibreWolf's look and settings from a single file, `wolfforge.toml`, and gives you
 a terminal app to edit it. With [swayforge](https://github.com/Diesumpfeule/swayforge) it follows
-your system theme automatically; on its own it brings 23 themes and lets you make and save your own.
+your system theme automatically; on its own it brings 26 themes and lets you make and save your own.
 
 - **Theme** – toolbars, tabs, address bar, **every menu and panel** (app menu, context menus,
   downloads, extensions, bookmarks, site info), tooltips, sidebar, about: pages, new tab and start
@@ -20,7 +20,8 @@ your system theme automatically; on its own it brings 23 themes and lets you mak
 - **Layouts** – Classic, Compact (tabs + address bar in one row), Minimal (toolbar hides until
   Ctrl+L), Classic 98 (bevels, title-bar tabs), Wired (terminal look), Cathedral (gothic), Glass
   (see-through, floating tabs), Luna XP (blue title strip, green Go), Dread (inventory-slot tabs,
-  blood-red glow), Modern 11 (rounded pills). With swayforge, "take the layout from swayforge"
+  blood-red glow), Modern 11 (rounded pills), Metalheart (Y2K industrial chrome: gunmetal toolbars on
+  a glowing rule, numbered tabs, the active one a chrome plate). With swayforge, "take the layout from swayforge"
   picks the matching one for every swayforge layout. Tabs on top, vertical or hidden.
 - **Your toolbar** – pick and order the buttons; saved in the file, restored on every machine.
 - **Websites** – safe touches that can't break anything (dark-mode request, scrollbars, selection,
@@ -50,6 +51,10 @@ per-site rules and the ASCII start page – see [android/](android/README.md). I
   <tr>
     <td><img src="docs/img/start_wired_wired.png" alt="Start page Wired"><br><sub><b>Start page</b> · Wired</sub></td>
     <td><img src="docs/img/newtab_type-o.png" alt="New tab"><br><sub><b>New tab</b> · ASCII art above the search</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/start_metalheart-blood_metalheart.png" alt="Start page Metalheart Blood"><br><sub><b>Start page</b> · Metalheart Blood · Metalheart</sub></td>
+    <td><img src="docs/img/start_metalheart-green_metalheart.png" alt="Start page Metalheart Green"><br><sub><b>Start page</b> · Metalheart Green · Metalheart</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/img/app.png" alt="The app"><br><sub><b>The app</b> · <code>wolfforge</code></sub></td>
@@ -205,7 +210,7 @@ their authors: [Catppuccin](https://github.com/catppuccin/catppuccin),
 [Gruvbox](https://github.com/morhetz/gruvbox), [Nord](https://www.nordtheme.com),
 [Rosé Pine](https://rosepinetheme.com) and
 [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme).
-The retro themes (Type O, Rust, Green Night, Phosphor, Amber, Wired, Clean) and all ASCII art
+The retro themes (Type O, Rust, Green Night, Phosphor, Amber, Wired, Clean, Metalheart) and all ASCII art
 are original to this project; "Type O" and "Rust" are fan-made tributes and not affiliated with
 anyone.
 

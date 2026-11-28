@@ -16,7 +16,7 @@ wolfforge does:
   alone*. Set them from the extension's menu while the site is open.
 - **Start page** – ASCII banner and art, clock, search (DuckDuckGo in your colours, or Startpage,
   Brave, SearXNG, Google, Kagi) and your bookmarks; four styles.
-- **Themes** – all 23 wolfforge themes, any theme colour as accent, one theme for dark mode and one
+- **Themes** – all 26 wolfforge themes, any theme colour as accent, one theme for dark mode and one
   for light mode, and your own themes with a colour picker for all 17 colours.
 - **Works with droidforge** – import a theme exported from
   [droidforge](https://github.com/Diesumpfeule/droidforge) or a whole droidforge backup, and the

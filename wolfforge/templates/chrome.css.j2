@@ -398,6 +398,47 @@ menupopup, panel { --panel-border-radius: 0 !important; }
 #urlbar[focused] #urlbar-background { border-color: {{ c.accent }} !important; }
 toolbarbutton .toolbarbutton-icon { border-radius: 8px !important; }
 menupopup, panel { --panel-border-radius: 10px !important; }
+{% elif layout == "metalheart" %}
+{% set chi = mix(c.text, "#ffffff", 0.6) %}{% set bead = mix(c.text, c.base, 0.5) %}{% set clo = mix(c.text, c.crust, 0.72) %}
+{% set rr = [radius, 3] | min %}
+{% set plate = "linear-gradient(to bottom, " ~ chi ~ " 0%, #ffffff 12%, " ~ c.text ~ " 34%, " ~ bead ~ " 49%, " ~ mix(c.text, c.crust, 0.55) ~ " 52%, " ~ c.text ~ " 72%, " ~ chi ~ " 90%, " ~ clo ~ " 100%)" %}
+/* Metalheart: gunmetal toolbars on a glowing accent rule, tabs as numbered gunmetal keys,
+   the active tab and the menu button chrome plates with a specular band – same recipe as the swayforge bar */
+#navigator-toolbox { background: linear-gradient(to bottom, {{ c.surface }}, {{ c.mantle }} 60%, {{ c.crust }}) !important;
+  border-top: 1px solid {{ rgba(chi, 0.30) }} !important; border-bottom: 2px solid {{ c.accent }} !important;
+  box-shadow: 0 2px 12px {{ rgba(c.accent, 0.50) }} !important; }
+#TabsToolbar, #nav-bar, #PersonalToolbar { background: transparent !important; }
+#nav-bar { border-top: 1px solid {{ rgba(chi, 0.12) }} !important; box-shadow: none !important; }
+#tabbrowser-tabs { counter-reset: wf-tab; }
+.tabbrowser-tab:not([hidden]) { counter-increment: wf-tab; }
+.tabbrowser-tab .tab-label::before { content: counter(wf-tab, decimal-leading-zero) " ◇ "; color: {{ c.accent }}; }
+.tab-label { letter-spacing: 0.5px; }
+.tabbrowser-tab .tab-background { border-radius: {{ rr }}px !important; margin-block: 4px !important;
+  background: linear-gradient(to bottom, {{ c.surface2 }}, {{ c.base }}) !important;
+  border: 1px solid {{ c.crust }} !important; border-top-color: {{ rgba(chi, 0.25) }} !important;
+  border-left: 2px solid {{ rgba(c.accent, 0.6) }} !important;
+  box-shadow: inset 0 1px {{ rgba("#ffffff", 0.05) }}, inset 0 -7px 7px -6px {{ rgba(c.accent, 0.35) }} !important; }
+.tabbrowser-tab:hover .tab-background { border-color: {{ rgba(c.accent, 0.7) }} !important; }
+.tabbrowser-tab[selected] .tab-background, .tabbrowser-tab[multiselected] .tab-background {
+  background: {{ plate }} !important; border-color: {{ c.crust }} !important; border-top-color: #ffffff !important;
+  box-shadow: inset 0 1px {{ rgba("#ffffff", 0.75) }}, 0 0 8px {{ rgba(c.accent, 0.55) }} !important; }
+.tabbrowser-tab[selected] .tab-label { color: {{ c.crust }} !important; font-weight: bold; text-shadow: 0 1px {{ rgba("#ffffff", 0.55) }}; }
+.tabbrowser-tab[selected] .tab-label::before { color: {{ on(c.accent, c.crust, mix(c.accent, c.crust, 0.3)) }}; }
+.tabbrowser-tab[selected] .tab-close-button { color: {{ c.crust }} !important; fill: {{ c.crust }} !important; }
+#PanelUI-menu-button .toolbarbutton-badge-stack { background: {{ plate }} !important; border: 1px solid {{ c.crust }} !important;
+  border-top-color: #ffffff !important; border-radius: {{ rr }}px !important; box-shadow: 0 0 6px {{ rgba(c.accent, 0.35) }} !important; }
+#PanelUI-menu-button .toolbarbutton-icon { fill: {{ c.crust }} !important; }
+#PanelUI-menu-button:hover .toolbarbutton-badge-stack { box-shadow: 0 0 10px {{ rgba(c.accent, 0.7) }} !important; }
+toolbarbutton:hover > .toolbarbutton-icon, toolbarbutton:hover > .toolbarbutton-badge-stack { box-shadow: 0 0 6px {{ rgba(c.accent, 0.45) }} !important; }
+#urlbar-background { border-radius: {{ rr }}px !important; background: {{ c.crust }} !important;
+  border: 1px solid {{ c.surface2 }} !important; border-left: 2px solid {{ c.accent }} !important;
+  box-shadow: inset 0 0 8px {{ rgba("#000000", 0.7) }}, inset 0 -6px 6px -5px {{ rgba(c.accent, 0.35) }} !important; }
+#urlbar[focused] #urlbar-background { border-color: {{ c.accent }} !important;
+  box-shadow: 0 0 9px {{ rgba(c.accent, 0.6) }}, inset 0 0 8px {{ rgba("#000000", 0.7) }} !important; }
+#urlbar-input-container::before { content: "◇"; align-self: center; padding: 0 2px 0 8px; color: {{ c.accent }}; }
+menupopup, panel { --panel-border-radius: {{ rr }}px !important; }
+menupopup::part(content), .panel-arrowcontent { border: 1px solid {{ rgba(c.accent, 0.6) }} !important;
+  box-shadow: 0 0 10px {{ rgba(c.accent, 0.35) }} !important; }
 {% endif %}
 {% if t.tabs == "vertical" %}
 
