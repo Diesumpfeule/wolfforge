@@ -10,19 +10,19 @@
 > ⚠ **Proof of concept, written by Claude (AI) – no warranty, use at your own risk.** See [Disclaimer](#disclaimer).
 
 wolfforge rebuilds LibreWolf's look and settings from a single file, `wolfforge.toml`, and gives you
-a terminal app to edit it. With [swayforge](https://github.com/Diesumpfeule/swayforge) it follows
-your system theme automatically; on its own it brings 26 themes and lets you make and save your own.
+a terminal app to edit it. With [hyprforge](https://github.com/Diesumpfeule/hyprforge) (Hyprland) or
+[swayforge](https://github.com/Diesumpfeule/swayforge) (Sway) it follows your system theme automatically; on its own it brings 26 themes and lets you make and save your own.
 
 - **Theme** – toolbars, tabs, address bar, **every menu and panel** (app menu, context menus,
   downloads, extensions, bookmarks, site info), tooltips, sidebar, about: pages, new tab and start
   page in your colours and Nerd Font – on top of LibreWolf's built-in dark/light theme, so nothing
-  falls back to grey. Follow swayforge, pick one, or edit colours and **save your own**.
+  falls back to grey. Follow hyprforge/swayforge, pick one, or edit colours and **save your own**.
 - **Layouts** – Classic, Compact (tabs + address bar in one row), Minimal (toolbar hides until
   Ctrl+L), Classic 98 (bevels, title-bar tabs), Wired (terminal look), Cathedral (gothic), Glass
   (see-through, floating tabs), Luna XP (blue title strip, green Go), Dread (inventory-slot tabs,
   blood-red glow), Modern 11 (rounded pills), Metalheart (Y2K industrial chrome: gunmetal toolbars on
-  a glowing rule, numbered tabs, the active one a chrome plate). With swayforge, "take the layout from swayforge"
-  picks the matching one for every swayforge layout. Tabs on top, vertical or hidden.
+  a glowing rule, numbered tabs, the active one a chrome plate). With hyprforge or swayforge, "take the layout from
+  hyprforge / swayforge" picks the matching one for every bar layout. Tabs on top, vertical or hidden.
 - **Your toolbar** – pick and order the buttons; saved in the file, restored on every machine.
 - **Websites** – safe touches that can't break anything (dark-mode request, scrollbars, selection,
   caret, focus ring), **DuckDuckGo in your colours** (its official appearance settings), experimental
@@ -69,7 +69,9 @@ git clone https://github.com/Diesumpfeule/wolfforge.git && cd wolfforge
 ```
 
 Installs LibreWolf (official repo) if it's missing, plus `python3-textual` and `python3-jinja2`,
-then opens the app. **With swayforge:** tick *Browser → wolfforge* in the installer – done.
+then opens the app. **With hyprforge or swayforge:** tick *Browser → wolfforge* in the installer – done.
+Switched from swayforge to hyprforge? Nothing to do – wolfforge follows whichever of the two wrote
+its colours last.
 
 After changing something: `Ctrl+S` (save & apply), then `Ctrl+R` restarts LibreWolf.
 Browser UI changes always need a restart – LibreWolf only reads its style files at startup.
@@ -86,7 +88,7 @@ wolfforge bookmarks push               # bookmarks into LibreWolf (LibreWolf clo
 
 ```toml
 [general]
-follow_system = true      # colours, font and art from swayforge
+follow_system = true      # colours, font and art from hyprforge / swayforge
 theme = "type-o"          # used when not following the system
 layout = "compact"        # classic | compact | minimal | win98 | wired
 
@@ -133,7 +135,7 @@ app's *Websites* page has a *Write Stylus import file* button (CLI: `wolfforge s
    fixed names (`wolfforge: GitHub`, …) and ids, so importing **updates** them – no copies.
 
 Stylus has no interface for other programs, so this import step stays manual – the theme change
-itself (also via swayforge) is applied to the file automatically, only the import is yours.
+itself (also via hyprforge/swayforge) is applied to the file automatically, only the import is yours.
 Styles you removed in wolfforge (a rule, a pack) stay in Stylus until you delete them there.
 Browser pages (`about:…`) and the new tab can't be styled by Stylus and keep using userContent.css.
 
@@ -184,7 +186,7 @@ Automatic backups of the universal file and replaced files: `~/.local/share/wolf
 ```
 wolfforge                       the app
 wolfforge apply                 write everything into LibreWolf
-wolfforge theme NAME | --list   switch theme (system = follow swayforge)
+wolfforge theme NAME | --list   switch theme (system = follow hyprforge/swayforge)
 wolfforge layout NAME           classic | compact | minimal | win98 | wired
 wolfforge bookmarks pull|push   file ⇄ LibreWolf
 wolfforge import-firefox        bookmarks, add-on list (--passwords)
@@ -231,7 +233,8 @@ This is a personal project: pull requests and outside code are not accepted. Fee
 
 ## Crashes
 
-If wolfforge crashes, it writes a report to `~/.local/share/swayforge/crashes/` and sends a
+If wolfforge crashes, it writes a report to `~/.local/share/hyprforge/crashes/` (swayforge's folder
+when you use swayforge) and sends a
 notification. The app's terminal stays open with the error until you press Enter.
 
 ## License

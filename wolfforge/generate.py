@@ -49,7 +49,7 @@ class Result:
 
 
 def bevel(c: dict) -> dict:
-    """Win98 3D-edge colours – the exact same formula as swayforge's render.bevel(),
+    """Win98 3D-edge colours – the exact same formula as hyprforge's/swayforge's render.bevel(),
     so the browser and the Classic 98 bar show identical greys and title gradients."""
     mix = themes.mix
     face = mix(c["surface"], c["text"], 0.10)
@@ -166,7 +166,7 @@ def context(cfg: dict) -> dict:
     r = themes.resolved(cfg)
     c = r["c"]
     layout = cfg["general"]["layout"] if cfg["general"]["layout"] in LAYOUTS else "classic"
-    if cfg["general"].get("follow_system") and r["palette"].source == "swayforge" \
+    if cfg["general"].get("follow_system") and r["palette"].source in themes.SYSTEM_SOURCES \
             and cfg["general"].get("layout_follow", False):
         layout = r["palette"].style.get("layout", layout)
     sp = cfg["startpage"]
@@ -192,7 +192,7 @@ def context(cfg: dict) -> dict:
         if cfg["sites"].get("duckduckgo", True) and sp.get("search") == "duckduckgo" else {},
         "packs": {k for k, v in cfg["sites"].get("packs", {}).items() if v},
         "animate": bool(cfg["general"].get("animate", True)),
-        "motion": (r["palette"].style.get("motion") if r["palette"].source == "swayforge" else "")
+        "motion": (r["palette"].style.get("motion") if r["palette"].source in themes.SYSTEM_SOURCES else "")
         or cfg["general"].get("motion", "wave"),
         "shade_chars": "".join(sorted(asc.SHADE)),
     }

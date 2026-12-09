@@ -1,6 +1,6 @@
-"""Crash handler: no wolfforge app dies silently (same reports folder as swayforge).
+"""Crash handler: no wolfforge app dies silently (same reports folder as hyprforge or swayforge).
 
-When something crashes, a report is written to ~/.local/share/swayforge/crashes/,
+When something crashes, a report is written to ~/.local/share/hyprforge/crashes/ (or swayforge's),
 a desktop notification says what happened and where the report is, and – if the
 app ran in a terminal – the window stays open with the error until you press Enter
 (it closes by itself after 5 minutes). The settings app lists recent reports under
@@ -17,12 +17,14 @@ import traceback
 from pathlib import Path
 
 APP = "wolfforge"
-CRASH_DIR = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "swayforge" / "crashes"
+_DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+# same reports folder as your desktop tool: hyprforge's, else swayforge's
+CRASH_DIR = _DATA / ("hyprforge" if (_DATA / "hyprforge").is_dir() or not (_DATA / "swayforge").is_dir() else "swayforge") / "crashes"
 
 
 def _versions() -> str:
     out = [f"python {platform.python_version()} · {platform.platform()}"]
-    for mod in ("swayforge", "wolfforge", "textual", "rich"):
+    for mod in ("hyprforge", "swayforge", "wolfforge", "textual", "rich"):
         m = sys.modules.get(mod)
         v = getattr(m, "__version__", "") if m else ""
         if not v and m:

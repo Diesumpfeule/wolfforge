@@ -13,8 +13,10 @@ CONFIG_DIR = XDG_CONFIG / "wolfforge"
 UNIVERSAL = CONFIG_DIR / "wolfforge.toml"        # THE file: themes, layout, bar, sites, privacy, bookmarks
 STATE_DIR = XDG_DATA / "wolfforge"
 BACKUP_DIR = STATE_DIR / "backups"
-SWAYFORGE_PALETTE = XDG_DATA / "swayforge/generated/palette.json"
-SWAYFORGE_ASCII = XDG_CONFIG / "swayforge/ascii"
+# the desktop wolfforge follows: hyprforge (Hyprland) or swayforge (Sway) – whichever wrote its palette last
+DESKTOPS = ("hyprforge", "swayforge")
+DESKTOP_PALETTES = {d: XDG_DATA / d / "generated/palette.json" for d in DESKTOPS}
+DESKTOP_ASCII = [XDG_CONFIG / d / "ascii" for d in DESKTOPS]
 
 # LibreWolf keeps the legacy dir if it exists, otherwise the XDG one (vendor/app).
 LIBREWOLF_ROOTS = [

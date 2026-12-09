@@ -62,17 +62,17 @@ DEFAULTS: dict = {
     "version": VERSION,
     "general": {
         "profile": "",               # empty = LibreWolf's default profile
-        "follow_system": True,       # take colours/font/art from swayforge if it's installed
+        "follow_system": True,       # take colours/font/art from hyprforge/swayforge if installed
         "theme": "type-o",
         "accent": "",
         "layout": "classic",
-        "layout_follow": False,      # take the layout from swayforge (win98 → win98, wired → wired)
-        "font": "",                  # empty = system font (swayforge's Nerd Font)
+        "layout_follow": False,      # take the layout from hyprforge/swayforge (win98 → win98, wired → wired)
+        "font": "",                  # empty = system font (hyprforge's/swayforge's Nerd Font)
         "font_size": 13,
         "radius": -1,                # -1 = from theme (retro themes → 0)
         "art": "auto",
         "animate": True,             # ASCII art glints and twinkles (start page, new tab, app)
-        "motion": "wave",            # and moves: wave | float | drift | glint (follows swayforge when you do)
+        "motion": "wave",            # and moves: wave | float | drift | glint (follows hyprforge/swayforge when you do)
         "density": "compact",        # compact | normal | touch
     },
     "toolbar": {

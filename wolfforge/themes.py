@@ -1,4 +1,4 @@
-"""Colour palettes: follow swayforge, a bundled theme, or one you saved in the universal file."""
+"""Colour palettes: follow hyprforge/swayforge, a bundled theme, or one you saved in the universal file."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,7 @@ class Palette:
     dark: bool
     colors: dict[str, str]
     style: dict = field(default_factory=dict)     # radius, font, font_size, ascii, layout
-    source: str = "bundled"                       # bundled | yours | swayforge
+    source: str = "bundled"                       # bundled | yours | hyprforge | swayforge
     art_lines: list[str] | None = None
 
 
@@ -61,24 +61,35 @@ def _yours(cfg: dict) -> dict[str, Palette]:
     return out
 
 
-def swayforge_palette() -> Palette | None:
-    try:
-        d = json.loads(paths.SWAYFORGE_PALETTE.read_text())
-        cols = d["colors"]
-        if not all(k in cols for k in COLOR_KEYS):
-            return None
-    except (OSError, ValueError, KeyError):
-        return None
+SYSTEM_SOURCES = paths.DESKTOPS
+
+
+def system_palette() -> Palette | None:
+    """The palette of your desktop (hyprforge or swayforge) – the newest one when both wrote one,
+    e.g. right after switching from Sway to Hyprland."""
+    found = [(f.stat().st_mtime, name, f) for name, f in paths.DESKTOP_PALETTES.items() if f.is_file()]
+    for _mtime, name, f in sorted(found, reverse=True):
+        try:
+            d = json.loads(f.read_text())
+            cols = d["colors"]
+            if all(k in cols for k in COLOR_KEYS):
+                return _system(d, cols, name)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
+def _system(d: dict, cols: dict, name: str) -> Palette:
     style = {"font": d.get("font", ""), "font_size": d.get("font_size", 13),
              "radius": d.get("radius", 4), "ascii": d.get("art", ""),
              "layout": LAYOUT_FROM_SWAY.get(d.get("layout", ""), "classic"), "motion": d.get("motion", "")}
-    return Palette(SYSTEM_ID, f"System ({d.get('label', d.get('theme', 'swayforge'))})",
-                   bool(d.get("dark", True)), cols, style, "swayforge", d.get("art_lines"))
+    return Palette(SYSTEM_ID, f"System ({d.get('label', d.get('theme', name))})",
+                   bool(d.get("dark", True)), cols, style, name, d.get("art_lines"))
 
 
 def all_palettes(cfg: dict) -> dict[str, Palette]:
     out = {}
-    sp = swayforge_palette()
+    sp = system_palette()
     if sp:
         out[SYSTEM_ID] = sp
     out.update(_bundled())

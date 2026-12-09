@@ -232,7 +232,7 @@ ART_NAMES = ("forge", "anvil", "bat", "moon", "rose", "skull", "lantern", "crt",
 
 def user_art() -> dict[str, str]:
     out = {}
-    dirs = [getattr(paths, "SWAYFORGE_ASCII", None), paths.CONFIG_DIR / "ascii"]
+    dirs = [*getattr(paths, "DESKTOP_ASCII", []), paths.CONFIG_DIR / "ascii"]
     for d in dirs:
         if d and d.is_dir():
             for f in sorted(d.glob("*.txt")):
